@@ -53,11 +53,11 @@ jobs:
           test -f "$ARCHIVE" || { echo "Project ZIP not found: $ARCHIVE"; exit 1; }
           mkdir -p "$RUNNER_TEMP/yjr-project"
           unzip -q "$ARCHIVE" -d "$RUNNER_TEMP/yjr-project"
-          SETTINGS="$(find "$RUNNER_TEMP/yjr-project" -type f \\( -name settings.gradle -o -name settings.gradle.kts \\) -print -quit)"
+          SETTINGS="$(find "$RUNNER_TEMP/yjr-project" -type f \( -name settings.gradle -o -name settings.gradle.kts \) -print -quit)"
           if [ -n "$SETTINGS" ]; then
             PROJECT_DIR="$(dirname "$SETTINGS")"
           else
-            BUILD_FILE="$(find "$RUNNER_TEMP/yjr-project" -type f \\( -name build.gradle -o -name build.gradle.kts \\) -print -quit)"
+            BUILD_FILE="$(find "$RUNNER_TEMP/yjr-project" -type f \( -name build.gradle -o -name build.gradle.kts \) -print -quit)"
             [ -n "$BUILD_FILE" ] || { echo "No Gradle settings/build file found in ZIP"; find "$RUNNER_TEMP/yjr-project" -maxdepth 4 -type f | head -100; exit 1; }
             PROJECT_DIR="$(dirname "$BUILD_FILE")"
           fi
